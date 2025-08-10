@@ -15,29 +15,56 @@
         android:textSize="@dimen/title_size"
         android:layout_height="wrap_content"></TextView>
     <LinearLayout
+        android:id="@+id/buy_content"
         app:layout_constraintTop_toBottomOf="@+id/title"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintRight_toLeftOf="@+id/sell_layout"
         android:orientation="vertical"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content">
+
 
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
+
+
             <TextView
                 style="@style/tv_content"
-                android:text="当前价格"
+                android:text="订单编号"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"></TextView>
 
             <EditText
                 style="@style/et_content"
                 android:layout_marginLeft="12dp"
-                android:hint="当前价格"
-                android:id="@+id/current_price"
+                android:hint="订单编号"
+                android:id="@+id/order_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"></EditText>
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+
+            <TextView
+                style="@style/tv_content"
+                android:text="开仓价格"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"></TextView>
+
+            <EditText
+                style="@style/et_content"
+                android:layout_marginLeft="12dp"
+                android:hint="开仓价格"
+                android:id="@+id/open_price"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"></EditText>
         </LinearLayout>
@@ -145,6 +172,88 @@
 
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/sell_layout"
+        app:layout_constraintLeft_toRightOf="@+id/buy_content"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/title"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/tv_content"
+                android:text="平仓价格"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"></TextView>
+
+            <EditText
+                style="@style/et_content"
+                android:layout_marginLeft="12dp"
+                android:hint="平仓价格"
+                android:id="@+id/close_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"></EditText>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/tv_content"
+                android:text="平仓原因"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"></TextView>
+
+            <EditText
+                style="@style/et_content"
+                android:inputType="text"
+                android:layout_marginLeft="12dp"
+                android:hint="平仓原因"
+                android:id="@+id/close_reason"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"></EditText>
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+    
+    <ImageView
+        android:src="@drawable/ic_launcher_foreground"
+        android:id="@+id/open_k_image"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/buy_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"></ImageView>
+
+    <ImageView
+        android:src="@drawable/ic_launcher_foreground"
+        android:id="@+id/close_k_image"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/open_k_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"></ImageView>
+
+<TextView
+    android:id="@+id/tv_save"
+    android:layout_marginBottom="12dp"
+    style="@style/tv_content"
+    android:text="save"
+    app:layout_constraintRight_toRightOf="parent"
+    app:layout_constraintLeft_toLeftOf="parent"
+    app:layout_constraintBottom_toBottomOf="parent"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"></TextView>
 
 
 
